@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moonroll • Rooftop Circus</title>
+<link rel="icon" href="unicorn.png">
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <h1><canvas id="logo" width="174" height="21" aria-label="Moonroll"></canvas></h1>
+    <button id="build"><span>⚒</span> Level builder</button>
+  </header>
+  <section id="stage">
+    <canvas id="game" width="384" height="216" aria-label="Balance the unicorn on the ball and reach the checkered flag"></canvas>
+    <div class="hud">
+      <div id="lives" role="img"><span>♥</span><span>♥</span><span>♥</span></div>
+      <div><strong id="levelName">Level 01</strong><div id="marks" role="img"></div></div>
+      <div>Balance <div id="meter"><i></i></div></div>
+      <div><b>⚑</b> <output id="distance"></output></div>
+    </div>
+    <div id="result" hidden>
+      <h2></h2>
+      <button id="retry">Try again</button>
+      <button id="edit">Level builder</button>
+    </div>
+  </section>
+  <footer>
+    <div class="controls">
+      <button data-key="ArrowLeft" aria-label="Lean left">◀</button>
+      <button data-key="ArrowRight" aria-label="Lean right">▶</button> Lean
+      <button data-key="Space">Space</button> Jump
+    </div>
+    <button id="restart" aria-label="Restart (R)">↻ Restart</button>
+  </footer>
+  <section id="builder" hidden>
+    <div class="row"><h2>Level builder</h2><button id="play">▶ Play level</button></div>
+    <p>Select a roof to edit it. The flag follows the last roof.</p>
+    <canvas id="map" width="600" height="94" aria-label="Course preview"></canvas>
+    <div class="row">
+      <label>Roof <select id="pick"></select></label>
+      <button id="add">+ Add roof</button>
+      <button id="remove">Remove</button>
+    </div>
+    <div class="fields">
+      <label>Width <output></output><input type="range" id="width" min="100" max="340" step="5"></label>
+      <label>Height <output></output><input type="range" id="height" min="0" max="36" step="2"></label>
+      <label>Gap before <output></output><input type="range" id="gap" min="0" max="100" step="2"></label>
+      <label>Balance assist <output></output><input type="range" id="assist" min="0" max="100" step="5"></label>
+    </div>
+    <div class="row"><small id="saved"></small><button id="reset">Reset to easy</button></div>
+  </section>
+  <p id="hint">Reach the checkered flag. Release to steady the unicorn or lean the other way.</p>
+</main>
+<script src="course.js"></script>
+<script src="game.js"></script>
+<script src="builder.js"></script>
+</html>
